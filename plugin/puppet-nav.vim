@@ -308,6 +308,9 @@ function! PuppetDbLookup(line=getline('.'), fully_qualify=1)
   try
     let l:script = printf('%s/puppetdb.sh', g:plugin_dir)
     let l:cmd = printf("-tab call term_start('%s %s %s', {'term_name': '%s'})", l:script, g:puppetdb_host, l:script_args, l:term_title)
+    if has('nvim') {
+      let l:cmd = printf("call jobstart('%s %s %s', {'term': v:true})", l:script, g:puppetdb_host, l:script_args)
+    }
     call Debug(printf("Executing: %s",  l:cmd))
     exe l:cmd
   catch
